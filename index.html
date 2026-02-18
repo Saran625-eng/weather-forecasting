@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weather Forecasting Web Application - Get current weather and 5-day forecast for any city">
+    <meta name="theme-color" content="#667eea">
+    <title>Weather Forecast App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Weather Forecast</h1>
+            <p class="subtitle">Get accurate weather information for any city</p>
+        </header>
+
+        <main>
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        class="city-input" 
+                        placeholder="Enter city name..."
+                        autocomplete="off"
+                        list="recentCities"
+                    >
+                    <button id="searchBtn" class="search-btn" aria-label="Search weather">
+                        <span>🔍</span> Search
+                    </button>
+                    <button id="shareBtn" class="share-btn" aria-label="Share weather" title="Share current weather">
+                        <span>📤</span>
+                    </button>
+                </div>
+                <datalist id="recentCities"></datalist>
+                <div class="toggle-container">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="unitToggle" class="toggle-input">
+                        <span class="toggle-slider">
+                            <span class="toggle-text">°C</span>
+                            <span class="toggle-text">°F</span>
+                        </span>
+                    </label>
+                </div>
+                <!-- Recent Searches & Favorites -->
+                <div class="quick-access">
+                    <div id="recentSearches" class="quick-list" style="display: none;">
+                        <span class="quick-label">Recent:</span>
+                        <div class="quick-items" id="recentItems"></div>
+                    </div>
+                    <div id="favorites" class="quick-list" style="display: none;">
+                        <span class="quick-label">Favorites:</span>
+                        <div class="quick-items" id="favoriteItems"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading weather data...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Current Weather Section -->
+            <section id="currentWeather" class="weather-card" style="display: none;">
+                <div class="weather-header">
+                    <div class="header-top">
+                        <h2 id="cityName" class="city-name"></h2>
+                        <button id="favoriteBtn" class="favorite-btn" aria-label="Add to favorites" title="Add to favorites">
+                            <span id="favoriteIcon">⭐</span>
+                        </button>
+                    </div>
+                    <p id="currentDate" class="current-date"></p>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temperature-section">
+                        <img id="weatherIcon" class="weather-icon" src="" alt="Weather icon">
+                        <div class="temp-info">
+                            <span id="temperature" class="temperature"></span>
+                            <span id="weatherCondition" class="weather-condition"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label">💧 Humidity</span>
+                            <span id="humidity" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">💨 Wind Speed</span>
+                            <span id="windSpeed" class="detail-value"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast Section -->
+            <section id="forecastSection" class="forecast-section" style="display: none;">
+                <h3 class="forecast-title">5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Forecast cards will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

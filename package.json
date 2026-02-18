@@ -1,0 +1,30 @@
+{
+  "name": "weather-forecast-app",
+  "version": "1.0.0",
+  "description": "A beautiful weather forecasting web application built with vanilla HTML, CSS, and JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000 || npx http-server -p 8000",
+    "dev": "python -m http.server 8000 || npx http-server -p 8000",
+    "test": "echo 'Open test-api.html in browser to test API key'"
+  },
+  "keywords": [
+    "weather",
+    "forecast",
+    "vanilla-js",
+    "html5",
+    "css3",
+    "openweathermap",
+    "pwa"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/weather-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/weather-app/issues"
+  },
+  "homepage": "https://yourusername.github.io/weather-app"
+}
